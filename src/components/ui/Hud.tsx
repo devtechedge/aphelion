@@ -189,6 +189,31 @@ function BodyPanel() {
   );
 }
 
+function BodyList() {
+  const selectedBodyId = useSceneStore((s) => s.selectedBodyId);
+  const selectBody = useSceneStore((s) => s.selectBody);
+
+  return (
+    <div className="panel body-list" role="group" aria-label="Bodies">
+      <h2>Bodies</h2>
+      <div className="body-chips">
+        {PLANETS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            className={selectedBodyId === p.id ? "active" : ""}
+            aria-pressed={selectedBodyId === p.id}
+            onClick={() => selectBody(p.id)}
+            data-testid={`body-select-${p.id}`}
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function MissionPanel() {
   const missionStatus = useSceneStore((s) => s.missionStatus);
   const missionTargetId = useSceneStore((s) => s.missionTargetId);
@@ -301,6 +326,7 @@ export function Hud() {
       <div className={uiFaded ? "hud faded" : "hud"} data-testid="hud">
         <CameraSwitcher />
         <MissionPanel />
+        <BodyList />
         <BodyPanel />
         <TelemetryPanel />
         <TimePanel />

@@ -180,6 +180,26 @@ input:focus-visible {
   font-weight: 600;
 }
 
+.body-list {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  margin-top: 128px;
+  width: 240px;
+}
+
+.body-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.body-chips button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 11px;
+}
+
 .body-panel {
   position: absolute;
   left: 16px;

@@ -58,7 +58,7 @@ export function PlanetMesh({ planet }: { planet: PlanetConfig }) {
 
   return (
     <group>
-      <mesh ref={meshRef} onClick={select} data-testid={`planet-${planet.id}`}>
+      <mesh ref={meshRef} onClick={select}>
         <sphereGeometry args={[planet.radius, 40, 28]} />
         <primitive object={material} ref={matRef} attach="material" />
       </mesh>

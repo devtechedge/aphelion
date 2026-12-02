@@ -49,7 +49,7 @@ export function Probe() {
   });
 
   return (
-    <group ref={groupRef} data-testid="probe">
+    <group ref={groupRef}>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[0.008, 0.012, 0.03, 10]} />
         <meshStandardMaterial color="#dfe9f2" metalness={0.7} roughness={0.3} />

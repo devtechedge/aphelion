@@ -14,10 +14,9 @@ test.describe("Aphelion smoke", () => {
     await page.goto("/");
     const canvas = page.locator("canvas").first();
     await expect(canvas).toBeVisible({ timeout: 45_000 });
-    // Click in the general direction of the inner system; the panel should
-    // appear when something is selected via the orbit line click zone.
-    await page.getByTestId("planet-vireo").dispatchEvent("click");
+    await page.getByTestId("body-select-vireo").click();
     await expect(page.getByTestId("body-panel")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId("body-panel")).toContainText("Vireo");
   });
 
   test("time controls pause and change rate", async ({ page }) => {
