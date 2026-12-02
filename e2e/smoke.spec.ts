@@ -50,6 +50,8 @@ test.describe("Aphelion smoke", () => {
     await page.goto("/");
     await expect(page.locator("canvas").first()).toBeVisible({ timeout: 45_000 });
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    // Wake the HUD in case the idle fade hid it during a slow software-rendered boot.
+    await page.mouse.move(2, 300);
     await page.getByTestId("theme-toggle").click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect(page.getByTestId("theme-toggle")).toHaveAttribute("aria-pressed", "true");
