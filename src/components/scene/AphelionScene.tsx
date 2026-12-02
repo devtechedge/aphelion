@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { PLANETS } from "@/lib/sceneConfig";
 import { advanceSimulation, initSimulation, SIM } from "@/lib/simulation";
+import { useSceneStore } from "@/store/sceneStore";
 import { Sun } from "./Sun";
 import { Starfield } from "./Starfield";
 import { PlanetMesh } from "./PlanetMesh";
@@ -29,6 +30,9 @@ function SimulationDriver() {
 }
 
 export function AphelionScene() {
+  const theme = useSceneStore((s) => s.theme);
+  const skyColor = theme === "light" ? "#dbe4f2" : "#05070f";
+
   return (
     <Canvas
       dpr={[1, 1.75]}
@@ -39,6 +43,7 @@ export function AphelionScene() {
         gl.toneMappingExposure = 1.1;
       }}
     >
+      <color attach="background" args={[skyColor]} />
       <SimulationDriver />
       <hemisphereLight args={["#3a4a6a", "#241d18", 0.6]} />
       <directionalLight position={[5, 8, 3]} intensity={1.1} color="#ffe3bd" />

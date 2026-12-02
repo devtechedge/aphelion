@@ -4,6 +4,8 @@ import type { CameraMode } from "@/lib/sceneConfig";
 
 export type MissionStatus = "idle" | "planning" | "inTransit" | "success" | "failed";
 
+export type Theme = "dark" | "light";
+
 export interface Telemetry {
   altitude: number;
   speed: number;
@@ -21,8 +23,10 @@ interface SceneState {
   missionTargetId: string | null;
   telemetry: Telemetry;
   uiFaded: boolean;
+  theme: Theme;
 
   selectBody: (id: string | null) => void;
+  toggleTheme: () => void;
   setCameraMode: (mode: CameraMode) => void;
   setTimeScale: (scale: number) => void;
   togglePaused: () => void;
@@ -33,7 +37,16 @@ interface SceneState {
   setUiFaded: (faded: boolean) => void;
 }
 
-export const useSceneStore = create<SceneState>((set) => ({
+const THEME_KEY = "aphelion-theme";
+
+function initialTheme(): Theme {
+  if (typeof window === "undefined") {
+    return "dark";
+  }
+  return window.localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
+}
+
+export const useSceneStore = create<SceneState>((set, get) => ({
   selectedBodyId: null,
   cameraMode: "map",
   timeScale: TIME_SCALE_DEFAULT,
@@ -43,8 +56,14 @@ export const useSceneStore = create<SceneState>((set) => ({
   missionTargetId: null,
   telemetry: { altitude: 0, speed: 0, fuel: 0, targetName: "" },
   uiFaded: false,
+  theme: initialTheme(),
 
   selectBody: (id) => set({ selectedBodyId: id, uiFaded: false }),
+  toggleTheme: () => {
+    const next: Theme = get().theme === "dark" ? "light" : "dark";
+    window.localStorage.setItem(THEME_KEY, next);
+    set({ theme: next, uiFaded: false });
+  },
   setCameraMode: (mode) => set({ cameraMode: mode, uiFaded: false }),
   setTimeScale: (scale) => set({ timeScale: scale, uiFaded: false }),
   togglePaused: () => set((s) => ({ paused: !s.paused, uiFaded: false })),

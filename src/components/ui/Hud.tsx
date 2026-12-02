@@ -37,6 +37,24 @@ function useIdleFade() {
   }, [setUiFaded]);
 }
 
+export function ThemeToggle() {
+  const theme = useSceneStore((s) => s.theme);
+  const toggleTheme = useSceneStore((s) => s.toggleTheme);
+  const light = theme === "light";
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-pressed={light}
+      aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
+      onClick={toggleTheme}
+      data-testid="theme-toggle"
+    >
+      {light ? "☀" : "☾"}
+    </button>
+  );
+}
+
 function CameraSwitcher() {
   const cameraMode = useSceneStore((s) => s.cameraMode);
   const setCameraMode = useSceneStore((s) => s.setCameraMode);
@@ -270,6 +288,9 @@ function MissionPanel() {
           <p className="subtle">
             Alignment: {Math.abs(status.separation - Math.PI).toFixed(2)} rad from opposition
           </p>
+          <p className="subtle">
+            Wait until the probe sits opposite the target, then execute the transfer.
+          </p>
           <div className="mission-actions">
             <button
               type="button"
@@ -319,11 +340,17 @@ function KeyboardShortcuts() {
 export function Hud() {
   useIdleFade();
   const uiFaded = useSceneStore((s) => s.uiFaded);
+  const theme = useSceneStore((s) => s.theme);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   return (
     <>
       <KeyboardShortcuts />
       <div className={uiFaded ? "hud faded" : "hud"} data-testid="hud">
+        <ThemeToggle />
         <CameraSwitcher />
         <MissionPanel />
         <BodyList />
