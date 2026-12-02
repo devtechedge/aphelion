@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aphelion
 
-## Getting Started
+An interactive, fully procedural 3D solar system where you plan transfers, ride gravity assists, and fly a probe between worlds using real orbital mechanics.
 
-First, run the development server:
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-aphelion--alpha.vercel.app-ffb36b)](https://aphelion-alpha.vercel.app)
+[![CI](https://github.com/devtechedge/aphelion/actions/workflows/ci.yml/badge.svg)](https://github.com/devtechedge/aphelion/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-7fd8ff)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-ffffff)
+![License](https://img.shields.io/badge/License-MIT-brightgreen)
+
+## Live Demo
+
+Visit [aphelion-alpha.vercel.app](https://aphelion-alpha.vercel.app) directly in a desktop or mobile browser.
+
+> Everything is generated at runtime in your browser. There are no external 3D assets, models, or textures; the planets, rings, starfield, and nebula are produced by procedural shaders. The simulation is a two-body approximation with Hohmann transfer calculations.
+
+## The experience
+
+- Six procedurally generated worlds with distinct surface shaders: a cratered rock, a dune world, a banded gas giant, a ringed giant, an ice world, and a molten world.
+- A sun with animated granulation, a parallax starfield with twinkle, and a 400-rock asteroid belt.
+- Real orbital mechanics: Keplerian elements, an eccentric-anomaly solver, and live path previews.
+- A probe with fuel, delta-v budgets, prograde and retrograde burns, and Hohmann transfer missions.
+- Mission mode: pick a target planet, wait for the right alignment, execute the transfer, and arrive inside the budget.
+- Three camera modes: system map, body inspection, and probe fly-along.
+- Time control from pause to 1000x, plus a simulated-mass slider that changes every orbit live.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, TypeScript strict |
+| 3D | Three.js, React Three Fiber, drei |
+| State | Zustand |
+| Math core | Pure TypeScript Kepler module with unit tests |
+| Tests | Vitest, Playwright (Chromium smoke) |
+| Hosting | Vercel |
+
+## Quick start
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+Checks:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run verify      # lint + typecheck + unit tests + build
+npm run test:e2e   # Playwright smoke suite
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How it works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The simulation core in `src/lib/kepler.ts` solves Kepler's equation, propagates orbital state, samples orbit paths, and computes Hohmann transfer delta-v. `src/lib/simulation.ts` owns the live world: bodies advance by their elements, and the probe applies tangential burns that rebuild its orbit from the current radius and velocity. The scene renders everything from shaders generated in `src/lib/planetShaders.ts`; nothing is downloaded at runtime.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT. See [LICENSE](LICENSE).
